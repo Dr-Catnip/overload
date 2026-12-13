@@ -1,5 +1,7 @@
 # Overload :3
 
+[![CI](https://github.com/Dr-Catnip/overload/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Dr-Catnip/overload/actions/workflows/ci.yml)
+
 Turn your notes, books and PDFs into a clean **question-answer dataset** using a local AI model through [Ollama](https://ollama.com). No cloud, no API keys.
 
 ```
@@ -32,11 +34,23 @@ Download the file for your system from [Releases](../../releases), then:
 ./overload -in notes.pdf -model gemma3 -workers 2 -guards 2
 ```
 
-Or build it yourself (Go 1.22+):
+Or install it with Go (1.22 or newer):
 
 ```bash
-go build -o overload .
+go install github.com/Dr-Catnip/overload/cmd/overload@latest
 ```
+
+This puts an `overload` binary in your Go bin folder (`go env GOPATH` + `/bin`).
+
+Or build it from a clone:
+
+```bash
+git clone https://github.com/Dr-Catnip/overload.git
+cd overload
+go build ./cmd/overload
+```
+
+That makes `overload` (or `overload.exe` on Windows) in the current folder. To build release files for every system, run `./build.sh` (or `.\build.ps1` on Windows); they land in `dist/`.
 
 ## Flags
 
