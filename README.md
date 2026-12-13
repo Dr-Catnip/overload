@@ -1,5 +1,7 @@
 # Overload :3
 
+[![CI](https://github.com/Dr-Catnip/overload/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Dr-Catnip/overload/actions/workflows/ci.yml)
+
 Turn your notes, books and PDFs into a clean **question-answer dataset** using a local AI model through [Ollama](https://ollama.com). No cloud, no API keys.
 
 ```
