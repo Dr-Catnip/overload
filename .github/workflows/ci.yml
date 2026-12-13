@@ -26,9 +26,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # Lint with the newest Go: staticcheck@latest needs a recent Go,
+      # while go.mod only states the oldest Go that can build Overload.
       - uses: actions/setup-go@v7
         with:
-          go-version-file: go.mod
+          go-version: stable
 
       - name: gofmt
         run: |
@@ -51,9 +53,6 @@ jobs:
   test:
     name: test (${{ matrix.os }}, Go ${{ matrix.go }})
     runs-on: ${{ matrix.os }}
-    # TODO(task 1.2): go.mod says "go 1.27.4", so Go 1.22 refuses to build.
-    # Remove this line once go.mod is lowered to "go 1.22".
-    continue-on-error: ${{ matrix.go == '1.22' }}
     strategy:
       fail-fast: false
       matrix:
@@ -74,6 +73,15 @@ jobs:
 
       - name: build
         run: go build -o dist/ ./...
+
+      # The exact commands from the README's "Build it yourself" section.
+      # The checkout above is a fresh clone, so this proves they work for a newcomer.
+      - name: README build commands
+        run: |
+          go build ./cmd/overload
+          ls overload || ls overload.exe
+          go install ./cmd/overload
+          ls "$(go env GOPATH)/bin" | grep -E '^overload(\.exe)?$'
 
       - name: test (with race detector)
         run: go test -race ./...
